@@ -12,6 +12,10 @@ jobs:
     env:
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
 
+    permissions:
+      contents: read
+      id-token: write
+      
     steps:
       - name: Check out code
         uses: actions/checkout@v6
