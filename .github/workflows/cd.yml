@@ -40,6 +40,9 @@ jobs:
       - name: Set up Cloud SDK
         uses: google-github-actions/setup-gcloud@v3
 
+      - name: Run DB migrations
+        run: npm run db:migrate
+        
       - name: Build Docker image
         run: gcloud builds submit --tag us-central1-docker.pkg.dev/notely-515706/notely-ar-repo/notely:latest .
 
